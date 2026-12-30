@@ -1,7 +1,10 @@
 // After sign-in, before the app opens: fetch the app's files from the locked server when this browser doesn't have the newest ones. Checked by fingerprint.
 (()=>{const base=new URL('./',location.href).href,TY={html:'text/html; charset=utf-8',js:'text/javascript',mjs:'text/javascript',css:'text/css',json:'application/json',png:'image/png',jpg:'image/jpeg',jpeg:'image/jpeg',webp:'image/webp',svg:'image/svg+xml',woff2:'font/woff2',woff:'font/woff',wasm:'application/wasm',pdf:'application/pdf',glb:'model/gltf-binary',txt:'text/plain'};
 const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
-window.hmBefore=async(api,key,token,say)=>{
+// Tells sw.js that this browser was just checked, so the next opening of the app itself may go ahead. Any other way in (a refresh, a saved tab) comes through this page first.
+const go=async()=>(await caches.open('hm-pub')).put(base+'__go',new Response(String(Date.now())));
+window.hmBefore=async(...a)=>{await get1(...a);await go()};
+const get1=async(api,key,token,say)=>{
  if(!('serviceWorker'in navigator)||!window.DecompressionStream)throw new Error('This browser is too old. Open Shamrocket in the newest Edge or Chrome.');
  await navigator.serviceWorker.register('sw.js',{updateViaCache:'none'});await navigator.serviceWorker.ready;
  if(!navigator.serviceWorker.controller)await Promise.race([new Promise(r=>navigator.serviceWorker.addEventListener('controllerchange',r,{once:true})),new Promise(r=>setTimeout(r,4000))]);
