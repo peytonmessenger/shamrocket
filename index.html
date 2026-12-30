@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob:; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; manifest-src 'self'; connect-src 'self' data: blob: https://vphrxipsyxjqexranvog.supabase.co; frame-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'">
+<title>Shamrocket</title><link rel="manifest" href="app.webmanifest"><meta name="theme-color" content="#15181a"><meta name="robots" content="noindex"><link rel="icon" type="image/png" href="icon/app-32.png"><link rel="apple-touch-icon" href="icon/app-180.png"><link rel="stylesheet" href="lib/fonts.css">
+<style>*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;min-height:100dvh;display:grid;place-items:center;background:#15181a;color:#eef1ee;font:400 17px/1.5 Archivo,system-ui,sans-serif;padding:24px}
+main{width:min(380px,100%);display:grid;gap:18px}img{height:64px;width:auto;justify-self:start}h1{font-weight:800;font-size:28px;line-height:1.15;margin:0}p{margin:0;color:#b9c1ba}
+button{min-height:52px;border:0;border-radius:8px;background:#3fae6a;color:#07140c;font:600 17px Archivo,system-ui,sans-serif;cursor:pointer;padding:0 18px}button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #ff6a2b;outline-offset:2px}
+#msg{color:#ffb08c;min-height:1.5em}details{border-top:1px solid #333a36;padding-top:14px;color:#b9c1ba;font-size:15px}summary{cursor:pointer;min-height:32px}form{display:grid;gap:12px;margin-top:12px}label{display:grid;gap:4px}input{min-height:48px;border-radius:8px;border:1px solid #4a534d;background:#1e2321;color:#fff;font:400 16px Archivo,system-ui,sans-serif;padding:0 12px}form button{background:#333a36;color:#fff}</style></head>
+<body><main><img src="img/logo.png" alt="Hillary Machinery"><div><h1>Shamrocket</h1><p>For the Hillary Machinery team. Sign in with your work email.</p></div>
+<button id="ms">Sign in with Microsoft</button><button id="again" hidden>Try again</button><p id="msg" role="status"></p>
+<details id="demoBox" hidden><summary>Demo sign-in</summary><form id="demo"><label>Email<input id="de" type="email" autocomplete="username" required></label><label>Password<input id="dp" type="password" autocomplete="current-password" required></label><button>Open the demo</button></form></details>
+</main><script src="web.js"></script><script src="signin.js"></script></body></html>

@@ -1,0 +1,6 @@
+// Shamrocket on a computer. The public page holds only the sign-in screen; the app's own files come from the locked server after sign-in (web.js) and are kept
+// in this browser. This worker hands them out. Without a sign-in there is nothing here to hand out.
+const PUB=["index.html","signin.js","lib/fonts.css","img/logo.png","icon/app-32.png","icon/app-180.png","icon/app-192.png","icon/app-256.png","lib/archivo-latin-400-normal.woff2","lib/archivo-latin-500-normal.woff2","lib/archivo-latin-600-normal.woff2","lib/archivo-latin-800-normal.woff2","web.js","sw.js","robots.txt","app.webmanifest"],base=new URL('./',self.location.href);
+self.addEventListener('install',()=>self.skipWaiting());self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
+self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==base.origin||!u.pathname.startsWith(base.pathname))return;const p=u.pathname.slice(base.pathname.length);if(!p||PUB.includes(p))return;
+ e.respondWith((async()=>{const r=await(await caches.open('hm-app')).match(base.href+p);if(r)return r;return e.request.mode==='navigate'&&e.request.destination==='document'?Response.redirect(base.href,302):new Response('',{status:404})})())});
